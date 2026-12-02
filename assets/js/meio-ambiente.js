@@ -6,7 +6,7 @@
 //   - os dispositivos legais transgredidos (INFRACOES_MEIO_AMBIENTE, tirados de
 //     "Textos AFs completos e no padrão correto");
 //   - o documento da Etapa 1, que se chama Auto de Fiscalização, com prazo de
-//     defesa de 20 dias úteis e instruções novas de protocolo;
+//     defesa de 20 dias corridos e instruções novas de protocolo;
 //   - o Relatório Fiscal pode levar a assinatura de fiscais contribuidores, que
 //     ficam em dados.fiscais_contribuidores para o SEMAC pontuar todos. O resto
 //     do processo (Auto de Infração etc.) continua só com quem criou.
@@ -630,7 +630,8 @@ window.htmlInstrucoesDefesaMeioAmbiente = function () {
     `;
 };
 
-window.PRAZO_DEFESA_AUTO_FISCALIZACAO = '20 DIAS ÚTEIS';
+// Defesa no Meio Ambiente: 20 dias corridos (Auto de Fiscalização e Auto de Infração)
+window.PRAZO_DEFESA_AUTO_FISCALIZACAO = '20 DIAS';
 
 // Subtítulo dos documentos ("Fiscalização de Posturas" / "de Meio Ambiente")
 window.subtituloFiscalizacao = function (proc) {

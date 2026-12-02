@@ -247,7 +247,7 @@ mesmas etapas e permissões do Fiscal de Postura. O que muda está em
   A palavra "notificação" sozinha também vira "Auto de Fiscalização" (é o documento de
   cada infração), menos no chat, na central de notificações (sino) e em "Decreto de
   notificação" / "Edital de notificação".
-  Defesa em **20 dias úteis** e instruções de protocolo próprias. Configuração em
+  Defesa em **20 dias corridos** (Auto de Fiscalização e Auto de Infração) e instruções de protocolo próprias. Configuração em
   `dados.infracoes.config_af`; multas em `dados.campos.multas_customizadas`.
 - **Fiscais contribuidores:** opcional, um ou mais Fiscais de Meio Ambiente que assinam
   **só o Relatório Fiscal** (assinaturas de 2 em 2 por linha). Ficam em

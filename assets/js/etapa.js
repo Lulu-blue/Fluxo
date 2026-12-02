@@ -15255,6 +15255,16 @@ window.rotuloDocumentoDoFluxo = function () {
 // Gerada quando o Auto é marcado como "Pagamento" na Etapa 18 e chega à Etapa 29.
 // Datas da Notificação Preliminar para a certidão: ciência pelo AR e o fim do
 // prazo de defesa. Mesma origem que a certidão da Etapa 10 usa.
+// Prazo de defesa do documento da Etapa 1, contado da ciência:
+// Notificação Preliminar (Posturas) = 10 dias úteis;
+// Auto de Fiscalização (Meio Ambiente) = 20 dias corridos.
+function vencimentoDefesaDocumentoEtapa1(dCiencia) {
+    const ehMA = !!(window.processoEhMeioAmbiente && window.processoEhMeioAmbiente(processoAtual));
+    return ehMA
+        ? window.calcularVencimentoPrazo(dCiencia, 20, false)
+        : window.calcularVencimentoPrazo(dCiencia, 10, true);
+}
+
 function datasCienciaEDefesaDaNotificacao() {
     const dataRecebimento = processoAtual?.campos?.etapa16?.data_recebimento
         || processoAtual?.campos?.etapa16?.data_recebimento_proprietario
@@ -15271,8 +15281,7 @@ function datasCienciaEDefesaDaNotificacao() {
         const dCiencia = new Date(String(dataRecebimento).includes('T') ? dataRecebimento : dataRecebimento + 'T12:00:00');
         if (!isNaN(dCiencia.getTime())) {
             ciencia = dCiencia.toLocaleDateString('pt-BR');
-            // Prazo de defesa da Notificação Preliminar: 10 dias úteis
-            const dDefesa = window.calcularVencimentoPrazo(dCiencia, 10, true);
+            const dDefesa = vencimentoDefesaDocumentoEtapa1(dCiencia);
             defesa = dDefesa.toLocaleDateString('pt-BR');
         }
     }
@@ -15531,8 +15540,7 @@ window.gerarCertidaoSemDefesa = async function (auto = false) {
         const dCiencia = new Date(dataRecebimento.includes('T') ? dataRecebimento : dataRecebimento + 'T12:00:00');
         dataCienciaFmt = dCiencia.toLocaleDateString('pt-BR');
 
-        // Prazo de defesa da Notificação Preliminar: 10 dias úteis
-        const dDefesa = window.calcularVencimentoPrazo(dCiencia, 10, true);
+        const dDefesa = vencimentoDefesaDocumentoEtapa1(dCiencia);
         dataDefesaFmt = dDefesa.toLocaleDateString('pt-BR');
     }
 
